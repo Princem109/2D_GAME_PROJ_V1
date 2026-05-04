@@ -1,0 +1,62 @@
+body {
+    margin: 0;
+    background-color: #1a1a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#game-container {
+    position: relative;
+    width: 800px;
+    height: 400px;
+    /* Removed the black gradient tint to restore full brightness */
+    background-image: url('image/game.gif'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    border: 4px solid #ff6600; 
+    overflow: hidden;
+}
+
+/* Road segment and Lane markings (::after and ::before) 
+   have been removed to show only the background.
+*/
+
+#player-render {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    z-index: 10;
+    pointer-events: none;
+    /* Keeps John visible against the detailed GIF background */
+    filter: drop-shadow(0px 4px 4px rgba(0,0,0,0.6));
+}
+
+.zombie-render {
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    z-index: 10;
+    pointer-events: none;
+    filter: drop-shadow(0px 4px 4px rgba(0,0,0,0.6));
+}
+
+#gameCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 20;
+    background: transparent;
+}
+.boss-render {
+    position: absolute;
+    width: 300px; 
+    height: 300px;
+    z-index: 15;
+    pointer-events: none;
+    /* Keeps the boss sharp and visible */
+    filter: drop-shadow(0px 0px 15px rgba(0,0,0,0.8));
+}
